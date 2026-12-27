@@ -33,7 +33,7 @@ function mountQuiz(config) {
       <div class="card">
         <h2>이렇게 진행돼요</h2>
         <ul>${config.introPoints.map((p) => `<li>${p}</li>`).join("")}</ul>
-        <div class="meta"><span>질문 ${config.questions.length}개</span><span>약 ${config.minutes}분</span><span>결과는 이 브라우저에만 저장돼요</span></div>
+        <div class="meta"><span>질문 ${config.questions.length}개</span><span>약 ${config.minutes}분</span><span>답은 내 기기에만 저장돼요</span></div>
         <div class="btn-row"><button class="btn" id="startBtn">시작하기</button></div>
         ${config.introNotice ? `<p class="notice" style="margin-top:14px">${config.introNotice}</p>` : ""}
       </div>
@@ -144,12 +144,12 @@ function mountQuiz(config) {
               <div class="bar-track"><div class="bar-fill" data-w="${Math.round((b.value / maxBar) * 100)}" data-i="${i}"></div></div>
             </div>`).join("")}
         </div>
-        ${result.strengths?.length ? `<div class="section-title">강점 · 잘 되는 방식</div><ul>${result.strengths.map((s) => `<li>${s}</li>`).join("")}</ul>` : ""}
-        ${result.cautions?.length ? `<div class="section-title">${QE.esc(result.cautionTitle || "조심할 점 · 블라인드 스폿")}</div><ul>${result.cautions.map((s) => `<li>${s}</li>`).join("")}</ul>` : ""}
+        ${result.strengths?.length ? `<div class="section-title">내 강점</div><ul>${result.strengths.map((s) => `<li>${s}</li>`).join("")}</ul>` : ""}
+        ${result.cautions?.length ? `<div class="section-title">${QE.esc(result.cautionTitle || "조심할 점")}</div><ul>${result.cautions.map((s) => `<li>${s}</li>`).join("")}</ul>` : ""}
         ${result.extrasHtml || ""}
         ${result.actions?.length ? `<div class="section-title">바로 해볼 행동 (체크해 보세요)</div>
           <ul class="check-actions">${result.actions.map((a, i) => `<li><label><input type="checkbox" data-act="${i}"> ${a}</label></li>`).join("")}</ul>` : ""}
-        ${result.details?.length ? `<div class="section-title">근거 · 내 답변 요약</div><div class="detail-list">${result.details.map((d) => `· ${d}`).join("<br>")}</div>` : ""}
+        ${result.details?.length ? `<div class="section-title">내 답 요약</div><div class="detail-list">${result.details.map((d) => `· ${d}`).join("<br>")}</div>` : ""}
         <p class="notice" style="margin-top:18px">${config.resultNotice || ""}</p>
         <div class="share-box">
           <div class="share-title">결과 공유하기</div>
@@ -158,7 +158,7 @@ function mountQuiz(config) {
             <button class="btn secondary" id="linkCopyBtn">링크 복사</button>
             <button class="btn secondary" id="copyBtn">결과 복사하기</button>
           </div>
-          <p class="notice">카카오톡 버튼을 누르면 결과 문장이 복사되고 공유창이 열려요. 대화창에 붙여넣어 보내면 됩니다.</p>
+          <p class="notice">카카오톡 버튼을 누르면 내 결과가 복사돼요. 대화창에 붙여넣으면 보내기 끝이에요!</p>
         </div>
         <div class="btn-row">
           <button class="btn secondary" id="retryBtn">다시 검사하기</button>
@@ -216,7 +216,7 @@ function mountQuiz(config) {
       ].filter(Boolean).join("\n");
       try {
         await navigator.clipboard.writeText(lines);
-        document.getElementById("copyMsg").textContent = "복사됐어요! 메모장이나 카카오톡에 붙여넣어 보세요.";
+        document.getElementById("copyMsg").textContent = "복사했어요! 메모장에 붙여넣어 보세요.";
       } catch {
         document.getElementById("copyMsg").textContent = "복사가 막혔어요. 화면을 캡처해서 저장해 보세요.";
       }
