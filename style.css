@@ -22,8 +22,6 @@ h1 { font-size: 30px; line-height: 1.38; font-weight: 800; letter-spacing: -0.6p
 .card { padding: 8px 0; }
 .card h2 { font-size: 19px; font-weight: 800; letter-spacing: -.3px; margin: 10px 0 12px; }
 .card ul { margin: 8px 0; padding-left: 19px; line-height: 1.75; font-size: 15.5px; color: #333d4b; }
-.reason-list { list-style: none; padding-left: 0 !important; margin: 14px 0 4px !important; display: grid; gap: 10px; }
-.reason-list li { font-size: 17px; font-weight: 700; color: #191f28; line-height: 1.45; letter-spacing: -.2px; }
 .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 6px; }
 .meta span { background: #f2f4f6; color: #4e5968; border-radius: 8px; padding: 7px 11px; font-size: 13px; font-weight: 600; }
 
@@ -58,18 +56,7 @@ textarea.free {
 }
 textarea.free:focus { outline: none; border-color: #3182f6; box-shadow: 0 0 0 3px #e8f3ff; }
 .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; gap: 10px; }
-.linkbtn { background: none; border: 0; color: #4e5968; font-weight: 700; font-size: 15px; cursor: pointer; padding: 10px 14px; font-family: inherit; border-radius: 12px; background: #f2f4f6; }
-.linkbtn:disabled { opacity: .35; pointer-events: none; }
-
-.q-char { text-align: center; margin: 4px 0 2px; animation: charIn .35s ease; }
-.q-char svg { width: 92px; height: auto; }
-.intro-char svg { width: 118px; height: auto; }
-.q-head { display: flex; align-items: center; gap: 14px; margin: 2px 0 6px; }
-.q-head .q-char { flex: none; margin: 0; text-align: left; }
-.q-head .q-char svg { width: 60px; height: auto; }
-.q-head-text { min-width: 0; }
-.q-head .q-text { margin: 4px 0 0; }
-@keyframes charIn { from { transform: scale(.85); opacity: .4; } to { transform: scale(1); opacity: 1; } }
+.linkbtn { background: none; border: 0; color: #6b7684; font-weight: 700; font-size: 15px; cursor: pointer; padding: 8px 2px; font-family: inherit; }
 
 .analyze-box { text-align: center; padding: 90px 10px; }
 .spinner { width: 46px; height: 46px; margin: 0 auto 20px; border-radius: 50%; border: 5px solid #e5e8eb; border-top-color: #3182f6; animation: spin 1s linear infinite; }
