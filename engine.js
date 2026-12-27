@@ -6,6 +6,69 @@ window.QE = {
   },
 };
 
+/* 질문마다 바뀌는 표정 캐릭터 (원본 SVG 얼굴) */
+function faceSvg(kind) {
+  const F = "#FFC93C", S = "#191F28";
+  const base =
+    `<circle cx="28" cy="34" r="11" fill="${F}" stroke="${S}" stroke-width="3"/>` +
+    `<circle cx="92" cy="34" r="11" fill="${F}" stroke="${S}" stroke-width="3"/>` +
+    `<circle cx="60" cy="62" r="42" fill="${F}" stroke="${S}" stroke-width="3"/>`;
+  const cheek = `<ellipse cx="37" cy="74" rx="7" ry="4.5" fill="#FF9DB0" opacity=".85"/><ellipse cx="83" cy="74" rx="7" ry="4.5" fill="#FF9DB0" opacity=".85"/>`;
+  const arc = (x) => `<path d="M${x - 6} 56 Q${x} 47 ${x + 6} 56" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/>`;
+  const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="4.2" fill="${S}"/>`;
+  const smile = `<path d="M49 67 Q60 81 71 67 Z" fill="${S}"/><ellipse cx="60" cy="72.5" rx="5" ry="2.8" fill="#FF8FB8"/>`;
+  const heart = (x, y) => `<path d="M${x} ${y + 5} C ${x - 8} ${y - 4}, ${x - 3} ${y - 11}, ${x} ${y - 5} C ${x + 3} ${y - 11}, ${x + 8} ${y - 4}, ${x} ${y + 5} Z" fill="#FF4D7E"/>`;
+  let inner = "";
+  switch (kind) {
+    case "curious":
+      inner = dot(46, 54) + dot(74, 57) + `<path d="M38 43 Q46 38 55 43" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="72" r="4.5" fill="none" stroke="${S}" stroke-width="3"/>`;
+      break;
+    case "thinking":
+      inner = dot(49, 56) + dot(77, 56) + `<path d="M50 74 Q55 70 60 74 Q65 78 70 74" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><circle cx="94" cy="28" r="6" fill="#fff" stroke="${S}" stroke-width="3"/><circle cx="104" cy="16" r="4" fill="#fff" stroke="${S}" stroke-width="2.5"/>`;
+      break;
+    case "confident":
+      inner = dot(46, 56) + dot(74, 56) + `<rect x="35" y="47" width="22" height="16" rx="5" fill="none" stroke="${S}" stroke-width="3.5"/><rect x="63" y="47" width="22" height="16" rx="5" fill="none" stroke="${S}" stroke-width="3.5"/><path d="M57 53 L63 53" stroke="${S}" stroke-width="3.5"/><path d="M49 68 Q60 79 71 68" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/>`;
+      break;
+    case "calm":
+      inner = `<path d="M40 56 Q46 61 52 56" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><path d="M68 56 Q74 61 80 56" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><path d="M52 70 Q60 76 68 70" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/>`;
+      break;
+    case "shield":
+      inner = dot(46, 58) + dot(74, 58) + `<path d="M38 46 L54 51" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><path d="M82 46 L66 51" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><path d="M52 74 L68 74" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><path d="M90 78 l13 -5 v14 c0 9 -6 15 -13 19 c-7 -4 -13 -10 -13 -19 v-14 Z" fill="#3182F6" stroke="${S}" stroke-width="2.5"/><path d="M83 89 l5 5 8 -9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+      break;
+    case "love":
+      inner = heart(46, 57) + heart(74, 57) + smile;
+      break;
+    case "sleepy":
+      inner = `<path d="M40 57 L52 57" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><path d="M68 57 L80 57" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="72" r="4" fill="none" stroke="${S}" stroke-width="3"/><text x="88" y="32" font-size="17" font-weight="800" fill="#3182F6">Z</text><text x="99" y="19" font-size="12" font-weight="800" fill="#3182F6">z</text>`;
+      break;
+    case "speech":
+      inner = dot(46, 56) + dot(74, 56) + smile + `<rect x="76" y="6" width="36" height="23" rx="11" fill="#fff" stroke="${S}" stroke-width="3"/><circle cx="86" cy="17.5" r="2.6" fill="${S}"/><circle cx="94" cy="17.5" r="2.6" fill="${S}"/><circle cx="102" cy="17.5" r="2.6" fill="${S}"/>`;
+      break;
+    case "mirror":
+      inner = dot(46, 56) + dot(74, 56) + `<path d="M50 69 Q60 78 70 69" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><circle cx="98" cy="22" r="13" fill="#E8F3FF" stroke="#3182F6" stroke-width="3"/><path d="M93 26 l4 -8" stroke="#3182F6" stroke-width="2.5" stroke-linecap="round"/>`;
+      break;
+    case "star":
+      inner = arc(46) + arc(74) + smile + `<path d="M97 12 l3.4 6.9 7.6 1.1 -5.5 5.3 1.3 7.5 -6.8-3.5 -6.8 3.5 1.3-7.5 -5.5-5.3 7.6-1.1 Z" fill="#FFD23C" stroke="${S}" stroke-width="2"/>`;
+      break;
+    default: // happy
+      inner = arc(46) + arc(74) + smile;
+  }
+  return `<svg viewBox="0 0 120 120" role="img" aria-label="표정 캐릭터">${base}${cheek}${inner}</svg>`;
+}
+function faceForModule(module) {
+  const map = {
+    "내 성격": "curious",
+    "좋아하는 일": "star",
+    "내가 잘하는 것": "confident",
+    "마음이 나를 지키는 방식": "shield",
+    "힘나는 것": "love",
+    "생각 문제": "thinking",
+    "내가 보는 나": "mirror",
+    "내 이야기 쓰기": "speech",
+  };
+  return map[module] || "happy";
+}
+
 function mountQuiz(config) {
   const root = document.getElementById("app");
   const dims = config.dimensions; // [{id,label}]
@@ -28,6 +91,7 @@ function mountQuiz(config) {
     root.innerHTML = `
       
       <div><span class="eyebrow">${QE.esc(config.eyebrow)}</span></div>
+      <div class="q-char intro-char">${faceSvg("happy")}</div>
       <h1>${QE.esc(config.title)}</h1>
       <p class="lede">${config.introHtml}</p>
       <div class="card">
@@ -51,9 +115,9 @@ function mountQuiz(config) {
     root.innerHTML = `
       
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-      <div class="progress-label">${current + 1} / ${total}번째 질문</div>
       <div class="card">
         ${q.module ? `<span class="tag">${QE.esc(q.module)}</span>` : ""}
+        <div class="q-char">${faceSvg(faceForModule(q.module))}</div>
         <div class="q-text">${q.text}</div>
         ${q.sub ? `<p class="q-sub">${q.sub}</p>` : ""}
         <div id="qBody"></div>
@@ -68,10 +132,14 @@ function mountQuiz(config) {
     if (q.type === "text") {
       body.innerHTML = `
         <textarea class="free" id="freeText" placeholder="${QE.esc(q.placeholder || "솔직하게 써 보세요. 짧아도 괜찮아요.")}">${QE.esc(answers[current]?.text || "")}</textarea>
-        <div class="btn-row"><button class="btn" id="nextBtn">${current === total - 1 ? "분석 시작하기" : "다음으로"}</button></div>`;
+        <div class="btn-row"><button class="btn secondary" id="skipBtn">쓰지 않고 넘어가기</button><button class="btn" id="nextBtn">${current === total - 1 ? "분석 시작하기" : "다음으로"}</button></div>`;
       document.getElementById("nextBtn").addEventListener("click", () => {
         const text = document.getElementById("freeText").value.trim();
         answers[current] = { type: "text", label: text ? "입력함" : "건너뜀", text, scores: {} };
+        advance();
+      });
+      document.getElementById("skipBtn").addEventListener("click", () => {
+        answers[current] = { type: "text", label: "건너뜀", text: "", scores: {} };
         advance();
       });
       document.getElementById("freeText").focus();
