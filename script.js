@@ -209,7 +209,7 @@ function topKey(scores, prefix, keys) {
 }
 
 mountQuiz({
-  eyebrow: "3분 만에 끝나는 내 마음 검사",
+  eyebrow: "",
   title: "내팔자24",
   introHtml: "사주풀이가 아니에요. 질문에 답하면 <b>내가 어떤 사람인지, 뭘 잘하는지, 뭘 조심해야 하는지</b>를 쉬운 말로 알려줘요.",
   introPoints: [

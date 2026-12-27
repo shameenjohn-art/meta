@@ -147,7 +147,6 @@ function mountQuiz(config) {
   function renderIntro() {
     root.innerHTML = `
       
-      <div><span class="eyebrow">${QE.esc(config.eyebrow)}</span></div>
       <div class="q-char intro-char">${faceSvgNew("happy")}</div>
       <h1>${QE.esc(config.title)}</h1>
       <p class="lede">${config.introHtml}</p>
@@ -256,7 +255,7 @@ function mountQuiz(config) {
     root.innerHTML = `
       
       <div class="card">
-        <span class="eyebrow">${QE.esc(config.eyebrow)} 결과</span>
+        ${config.eyebrow ? `<span class="eyebrow">${QE.esc(config.eyebrow)} 결과</span>` : ""}
         <div class="result-title">${result.titleHtml || QE.esc(result.title)}</div>
         <p class="lede" style="margin-bottom:4px">${result.subtitle || ""}</p>
         <div class="score-big">${QE.esc(result.scoreLabel)}</div>
