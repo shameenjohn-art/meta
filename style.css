@@ -22,6 +22,8 @@ h1 { font-size: 30px; line-height: 1.38; font-weight: 800; letter-spacing: -0.6p
 .card { padding: 8px 0; }
 .card h2 { font-size: 19px; font-weight: 800; letter-spacing: -.3px; margin: 10px 0 12px; }
 .card ul { margin: 8px 0; padding-left: 19px; line-height: 1.75; font-size: 15.5px; color: #333d4b; }
+.reason-list { list-style: none; padding-left: 0 !important; margin: 14px 0 4px !important; display: grid; gap: 10px; }
+.reason-list li { font-size: 17px; font-weight: 700; color: #191f28; line-height: 1.45; letter-spacing: -.2px; }
 .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 6px; }
 .meta span { background: #f2f4f6; color: #4e5968; border-radius: 8px; padding: 7px 11px; font-size: 13px; font-weight: 600; }
 
