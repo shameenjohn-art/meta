@@ -33,7 +33,6 @@ function mountQuiz(config) {
       <div class="card">
         <h2>해야 하는 이유</h2>
         <ul>${config.introPoints.map((p) => `<li>${p}</li>`).join("")}</ul>
-        <div class="meta"><span>질문 ${config.questions.length}개</span><span>약 ${config.minutes}분</span><span>답은 내 기기에만 저장돼요</span></div>
         <div class="btn-row"><button class="btn" id="startBtn">시작하기</button></div>
         ${config.introNotice ? `<p class="notice" style="margin-top:14px">${config.introNotice}</p>` : ""}
       </div>
