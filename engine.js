@@ -69,6 +69,63 @@ function faceForModule(module) {
   return map[module] || "happy";
 }
 
+/* 새 캐릭터: 흰 동체에 노란 귀와 손, 초록 발을 가진 둥근 친구 (표정만 바뀝니다) */
+function faceSvgNew(kind) {
+  const S = "#191F28";
+  const feet =
+    `<ellipse cx="50" cy="124" rx="13" ry="8" fill="#35C26E" stroke="${S}" stroke-width="3"/>` +
+    `<path d="M42 120 v6 M47 119 v7" stroke="${S}" stroke-width="2.5" stroke-linecap="round"/>` +
+    `<ellipse cx="90" cy="124" rx="13" ry="8" fill="#FFD23C" stroke="${S}" stroke-width="3"/>`;
+  const body =
+    `<path d="M70 14 C95 14 110 38 110 68 C110 98 94 120 70 120 C46 120 30 98 30 68 C30 38 45 14 70 14 Z" fill="#fff" stroke="${S}" stroke-width="3.5"/>` +
+    `<ellipse cx="70" cy="99" rx="19" ry="15" fill="#FFE89A" opacity=".85"/>` +
+    `<ellipse cx="40" cy="52" rx="10" ry="24" fill="#FFD23C" stroke="${S}" stroke-width="3" transform="rotate(12 40 52)"/>` +
+    `<ellipse cx="100" cy="52" rx="10" ry="24" fill="#FFD23C" stroke="${S}" stroke-width="3" transform="rotate(-12 100 52)"/>` +
+    `<circle cx="34" cy="96" r="9" fill="#FFD23C" stroke="${S}" stroke-width="3"/><circle cx="106" cy="96" r="9" fill="#FFD23C" stroke="${S}" stroke-width="3"/>` +
+    `<path d="M29 89 l-2 -6 M34 87 v-7 M39 89 l2 -6" stroke="${S}" stroke-width="2.5" stroke-linecap="round"/><path d="M101 89 l-2 -6 M106 87 v-7 M111 89 l2 -6" stroke="${S}" stroke-width="2.5" stroke-linecap="round"/>`;
+  const cheek = `<ellipse cx="47" cy="76" rx="6" ry="4" fill="#FF9DB0" opacity=".85"/><ellipse cx="93" cy="76" rx="6" ry="4" fill="#FF9DB0" opacity=".85"/>`;
+  const arc = (x) => `<path d="M${x - 6} 62 Q${x} 53 ${x + 6} 62" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/>`;
+  const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="4" fill="${S}"/>`;
+  const smile = `<path d="M62 76 Q70 89 78 76 Z" fill="${S}"/><ellipse cx="70" cy="82" rx="4.5" ry="2.6" fill="#FF8FB8"/>`;
+  const heart = (x, y) => `<path d="M${x} ${y + 5} C ${x - 8} ${y - 4}, ${x - 3} ${y - 11}, ${x} ${y - 5} C ${x + 3} ${y - 11}, ${x + 8} ${y - 4}, ${x} ${y + 5} Z" fill="#FF4D7E"/>`;
+  let inner = "";
+  switch (kind) {
+    case "curious":
+      inner = dot(58, 60) + dot(82, 63) + `<path d="M50 50 Q58 45 66 50" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><circle cx="70" cy="80" r="4.5" fill="none" stroke="${S}" stroke-width="3"/>`;
+      break;
+    case "thinking":
+      inner = dot(61, 62) + dot(85, 62) + `<path d="M62 82 Q66 78 70 82 Q74 86 78 82" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><circle cx="112" cy="34" r="6" fill="#fff" stroke="${S}" stroke-width="3"/><circle cx="122" cy="22" r="4" fill="#fff" stroke="${S}" stroke-width="2.5"/>`;
+      break;
+    case "confident":
+      inner = dot(58, 62) + dot(82, 62) + `<rect x="47" y="53" width="20" height="15" rx="5" fill="none" stroke="${S}" stroke-width="3.5"/><rect x="73" y="53" width="20" height="15" rx="5" fill="none" stroke="${S}" stroke-width="3.5"/><path d="M67 59 L73 59" stroke="${S}" stroke-width="3.5"/><path d="M61 76 Q70 86 79 76" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/>`;
+      break;
+    case "calm":
+      inner = `<path d="M52 62 Q58 67 64 62" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><path d="M76 62 Q82 67 88 62" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><path d="M64 78 Q70 84 76 78" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/>`;
+      break;
+    case "shield":
+      inner = dot(58, 64) + dot(82, 64) + `<path d="M50 52 L64 57" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><path d="M90 52 L76 57" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><path d="M63 82 L77 82" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><path d="M107 86 l12 -5 v13 c0 9 -5.5 14 -12 18 c-6.5 -4 -12 -9 -12 -18 v-13 Z" fill="#3182F6" stroke="${S}" stroke-width="2.5"/><path d="M101 98 l4.5 4.5 7 -8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>`;
+      break;
+    case "love":
+      inner = heart(58, 63) + heart(82, 63) + smile;
+      break;
+    case "sleepy":
+      inner = `<path d="M52 62 L64 62" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><path d="M76 62 L88 62" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><circle cx="70" cy="79" r="3.8" fill="none" stroke="${S}" stroke-width="3"/><text x="108" y="34" font-size="17" font-weight="800" fill="#3182F6">Z</text><text x="119" y="21" font-size="12" font-weight="800" fill="#3182F6">z</text>`;
+      break;
+    case "speech":
+      inner = dot(58, 62) + dot(82, 62) + smile + `<rect x="96" y="8" width="36" height="23" rx="11" fill="#fff" stroke="${S}" stroke-width="3"/><circle cx="106" cy="19.5" r="2.6" fill="${S}"/><circle cx="114" cy="19.5" r="2.6" fill="${S}"/><circle cx="122" cy="19.5" r="2.6" fill="${S}"/>`;
+      break;
+    case "mirror":
+      inner = dot(58, 62) + dot(82, 62) + `<path d="M62 77 Q70 85 78 77" fill="none" stroke="${S}" stroke-width="3.5" stroke-linecap="round"/><circle cx="112" cy="28" r="13" fill="#E8F3FF" stroke="#3182F6" stroke-width="3"/><path d="M107 32 l4 -8" stroke="#3182F6" stroke-width="2.5" stroke-linecap="round"/>`;
+      break;
+    case "star":
+      inner = arc(58) + arc(82) + smile + `<path d="M114 14 l3.2 6.5 7.2 1 -5.2 5 1.2 7.1 -6.4 -3.3 -6.4 3.3 1.2 -7.1 -5.2 -5 7.2 -1 Z" fill="#FFD23C" stroke="${S}" stroke-width="2"/>`;
+      break;
+    default:
+      inner = arc(58) + arc(82) + smile;
+  }
+  return `<svg viewBox="0 0 140 140" role="img" aria-label="표정 캐릭터">${feet}${body}${cheek}${inner}</svg>`;
+}
+
 function mountQuiz(config) {
   const root = document.getElementById("app");
   const dims = config.dimensions; // [{id,label}]
@@ -91,7 +148,7 @@ function mountQuiz(config) {
     root.innerHTML = `
       
       <div><span class="eyebrow">${QE.esc(config.eyebrow)}</span></div>
-      <div class="q-char intro-char">${faceSvg("happy")}</div>
+      <div class="q-char intro-char">${faceSvgNew("happy")}</div>
       <h1>${QE.esc(config.title)}</h1>
       <p class="lede">${config.introHtml}</p>
       <div class="card">
@@ -117,13 +174,13 @@ function mountQuiz(config) {
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
       <div class="card">
         ${q.module ? `<span class="tag">${QE.esc(q.module)}</span>` : ""}
-        <div class="q-char">${faceSvg(faceForModule(q.module))}</div>
+        <div class="q-char">${faceSvgNew(faceForModule(q.module))}</div>
         <div class="q-text">${q.text}</div>
         ${q.sub ? `<p class="q-sub">${q.sub}</p>` : ""}
         <div id="qBody"></div>
         <div class="nav-row">
-          <button class="linkbtn" id="prevBtn" ${current === 0 ? "disabled style='visibility:hidden'" : ""}>← 이전</button>
-          <span class="notice">언제든 이전으로 돌아갈 수 있어요</span>
+          <span></span>
+          <button class="linkbtn" id="prevBtn" ${current === 0 ? "disabled" : ""}>이전</button>
         </div>
       </div>`;
     const body = document.getElementById("qBody");
@@ -225,7 +282,7 @@ function mountQuiz(config) {
             <button class="btn secondary" id="linkCopyBtn">링크 복사</button>
             <button class="btn secondary" id="copyBtn">결과 복사하기</button>
           </div>
-          <p class="notice">카카오톡 버튼을 누르면 내 결과가 복사돼요. 대화창에 붙여넣으면 보내기 끝이에요!</p>
+          <p class="notice">휴대폰에서는 공유 목록이 열려요. 목록이 안 열리면 결과와 링크가 복사돼요.</p>
         </div>
         <div class="btn-row">
           <button class="btn secondary" id="retryBtn">다시 검사하기</button>
@@ -249,7 +306,16 @@ function mountQuiz(config) {
     document.getElementById("kakaoBtn").addEventListener("click", async () => {
       const text = `[${config.title}] ${result.title} (점수 ${result.scoreLabel})`;
       const url = location.href;
-      try { await navigator.clipboard.writeText(`${text}\n${url}`); } catch { /* 복사 실패 무시 */ }
+      // 1) 휴대폰이면 공유 목록이 열려요. 거기서 카카오톡을 고르면 바로 보낼 수 있어요.
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "내팔자24 결과", text, url });
+          return;
+        } catch (e) {
+          if (e && e.name === "AbortError") return;
+        }
+      }
+      // 2) 카카오 앱 키가 있으면 정식 카카오톡 공유창을 열어요.
       const key = window.KAKAO_JS_KEY || "";
       if (key && window.Kakao && window.Kakao.isInitialized && window.Kakao.isInitialized()) {
         try {
@@ -266,8 +332,13 @@ function mountQuiz(config) {
           return;
         } catch (e) { /* 아래 방식으로 폴백 */ }
       }
-      document.getElementById("copyMsg").textContent = "결과 문장과 링크를 복사했어요. 카카오톡 대화창에 붙여넣어 보내세요!";
-      window.open(`https://sharer.kakao.com/toggle/share?url=${encodeURIComponent(url)}&title=${encodeURIComponent(text)}`, "_blank");
+      // 3) 마지막 방법: 결과와 링크를 복사해요. 카카오톡 대화창에 붙여넣으면 보내기 끝!
+      try {
+        await navigator.clipboard.writeText(`${text}\n${url}`);
+        document.getElementById("copyMsg").textContent = "결과와 링크를 복사했어요. 카카오톡 대화창에 붙여넣어 보내세요!";
+      } catch {
+        document.getElementById("copyMsg").textContent = `링크: ${url} — 이걸 복사해서 카카오톡에 보내세요!`;
+      }
     });
     document.getElementById("copyBtn").addEventListener("click", async () => {
       const lines = [
