@@ -153,6 +153,7 @@ function mountQuiz(config) {
         <p class="notice" style="margin-top:18px">${config.resultNotice || ""}</p>
         <div class="share-box">
           <div class="share-title">결과 공유하기</div>
+          <button class="btn jpg-btn" id="jpgBtn">결과 이미지(JPG) 다운로드</button>
           <button class="btn kakao-btn" id="kakaoBtn">카카오톡으로 보내기</button>
           <div class="share-row">
             <button class="btn secondary" id="linkCopyBtn">링크 복사</button>
@@ -164,6 +165,10 @@ function mountQuiz(config) {
           <button class="btn secondary" id="retryBtn">다시 검사하기</button>
         </div>
         <p class="notice" id="copyMsg"></p>
+        <div id="copyFallback" class="copy-fallback" hidden>
+          <p>자동 복사가 막혔어요. 아래 글을 길게 눌러 복사해 주세요.</p>
+          <textarea id="copyFallbackText" readonly></textarea>
+        </div>
       </div>`;
     requestAnimationFrame(() => requestAnimationFrame(() => {
       root.querySelectorAll(".bar-fill").forEach((f) => (f.style.width = f.dataset.w + "%"));
@@ -171,13 +176,178 @@ function mountQuiz(config) {
     root.querySelectorAll(".check-actions input").forEach((cb) =>
       cb.addEventListener("change", () => cb.closest("li").classList.toggle("done", cb.checked)));
     document.getElementById("retryBtn").addEventListener("click", renderIntro);
-    document.getElementById("linkCopyBtn").addEventListener("click", async () => {
+    const copyMsgEl = document.getElementById("copyMsg");
+    const fallbackBox = document.getElementById("copyFallback");
+    const fallbackText = document.getElementById("copyFallbackText");
+    function showFallback(text) {
+      fallbackText.value = text;
+      fallbackBox.hidden = false;
+      fallbackText.focus();
+      fallbackText.select();
+    }
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* 아래 방법 시도 */ }
       try {
-        await navigator.clipboard.writeText(location.href);
-        document.getElementById("copyMsg").textContent = "링크가 복사됐어요. 어디에나 붙여넣어 공유하세요.";
-      } catch {
-        document.getElementById("copyMsg").textContent = "링크 복사가 막혔어요. 주소창의 주소를 복사해 주세요.";
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand("copy");
+        ta.remove();
+        return ok;
+      } catch (e) { return false; }
+    }
+    async function copyWithFallback(text, okMsg) {
+      if (await copyText(text)) {
+        copyMsgEl.textContent = okMsg;
+      } else {
+        copyMsgEl.textContent = "자동 복사가 막혔어요. 아래 글을 꾹 눌러 복사해 주세요.";
+        showFallback(text);
       }
+    }
+
+    function drawResultImage() {
+      const W = 1080, H = 2150;
+      const cv = document.createElement("canvas");
+      cv.width = W; cv.height = H;
+      const x = cv.getContext("2d");
+      const plain = (s) => String(s || "").replace(/<[^>]+>/g, "");
+      const rr = (a, b, w, h, r) => {
+        x.beginPath();
+        x.moveTo(a + r, b);
+        x.arcTo(a + w, b, a + w, b + h, r);
+        x.arcTo(a + w, b + h, a, b + h, r);
+        x.arcTo(a, b + h, a, b, r);
+        x.arcTo(a, b, a + w, b, r);
+        x.closePath();
+      };
+      const wrap = (text, maxW, maxLines) => {
+        const words = String(text).split(/\s+/).filter(Boolean);
+        const lines = [];
+        let line = "";
+        const flushWord = (w) => {
+          while (x.measureText(w).width > maxW && w.length > 1) {
+            let cut = 1;
+            while (cut < w.length && x.measureText(w.slice(0, cut + 1)).width <= maxW) cut++;
+            if (line) { lines.push(line); line = ""; }
+            lines.push(w.slice(0, cut));
+            w = w.slice(cut);
+          }
+          return w;
+        };
+        for (const wd of words) {
+          const w = flushWord(wd);
+          const cand = line ? line + " " + w : w;
+          if (x.measureText(cand).width <= maxW) line = cand;
+          else { if (line) lines.push(line); line = w; }
+          if (lines.length >= maxLines + 1) break;
+        }
+        if (line && lines.length < maxLines) lines.push(line);
+        return lines.slice(0, maxLines);
+      };
+      x.fillStyle = "#F2F4F6";
+      x.fillRect(0, 0, W, H);
+      x.fillStyle = "#FFFFFF";
+      rr(52, 52, W - 104, H - 104, 36);
+      x.fill();
+      const L = 104, R = W - 104, maxW = R - L;
+      let y = 138;
+      x.textAlign = "left";
+      x.fillStyle = "#3182F6";
+      x.font = "700 32px sans-serif";
+      x.fillText("나 메타인지 분석기 결과", L, y);
+      y += 34;
+      x.fillStyle = "#191F28";
+      x.font = "800 52px sans-serif";
+      for (const ln of wrap(plain(result.title), maxW, 2)) { y += 66; x.fillText(ln, L, y); }
+      y += 20;
+      x.fillStyle = "#3182F6";
+      x.font = "800 82px sans-serif";
+      y += 84;
+      x.fillText(String(result.scoreLabel), L, y);
+      x.fillStyle = "#8B95A1";
+      x.font = "600 29px sans-serif";
+      y += 42;
+      x.fillText(plain(result.scoreCaption || ""), L, y);
+      y += 36;
+      for (const b of result.bars) {
+        x.fillStyle = "#191F28";
+        x.font = "700 29px sans-serif";
+        x.fillText(plain(b.label), L, y + 24);
+        x.textAlign = "right";
+        x.fillStyle = "#4E5968";
+        x.fillText(`${b.value}점`, R, y + 24);
+        x.textAlign = "left";
+        x.fillStyle = "#E5E8EB";
+        rr(L, y + 36, maxW, 18, 9);
+        x.fill();
+        x.fillStyle = "#3182F6";
+        const fw = Math.max(18, Math.min(maxW, (maxW * Math.min(100, b.value)) / 100));
+        rr(L, y + 36, fw, 18, 9);
+        x.fill();
+        y += 72;
+      }
+      const section = (title, items) => {
+        y += 28;
+        x.fillStyle = "#191F28";
+        x.font = "800 36px sans-serif";
+        y += 44;
+        x.fillText(title, L, y);
+        x.font = "500 31px sans-serif";
+        x.fillStyle = "#333D4B";
+        for (const it of items) {
+          const lines = wrap(plain(it), maxW - 36, 2);
+          lines.forEach((ln, idx) => { y += 42; x.fillText((idx === 0 ? "• " : "  ") + ln, L, y); });
+          y += 12;
+        }
+      };
+      section("내 강점", (result.strengths || []).slice(0, 3));
+      section("조심할 점", (result.cautions || []).slice(0, 2));
+      y += 28;
+      x.fillStyle = "#191F28";
+      x.font = "800 36px sans-serif";
+      y += 44;
+      x.fillText("바로 해볼 행동", L, y);
+      x.font = "500 31px sans-serif";
+      x.fillStyle = "#333D4B";
+      (result.actions || []).slice(0, 3).forEach((a, i) => {
+        const lines = wrap(plain(a), maxW - 48, 2);
+        lines.forEach((ln, idx) => { y += 42; x.fillText((idx === 0 ? `${i + 1}. ` : "   ") + ln, L, y); });
+        y += 12;
+      });
+      x.fillStyle = "#8B95A1";
+      x.font = "600 28px sans-serif";
+      x.textAlign = "center";
+      x.fillText("shameenjohn-art.github.io/meta", W / 2, H - 92);
+      x.textAlign = "left";
+      return cv;
+    }
+
+    document.getElementById("jpgBtn").addEventListener("click", () => {
+      try {
+        const canvas = drawResultImage();
+        canvas.toBlob((blob) => {
+          if (!blob) throw new Error("이미지를 만들지 못했어요");
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `메타인지분석-결과-${new Date().toISOString().slice(0, 10)}.jpg`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+          copyMsgEl.textContent = "결과 이미지(JPG)를 받았어요!";
+        }, "image/jpeg", 0.92);
+      } catch (e) {
+        copyMsgEl.textContent = "이미지 만들기가 막혔어요. 화면을 캡처해 주세요.";
+      }
+    });
+
+    document.getElementById("linkCopyBtn").addEventListener("click", async () => {
+      await copyWithFallback(location.href, "링크가 복사됐어요. 어디에나 붙여넣어 공유하세요.");
     });
     document.getElementById("kakaoBtn").addEventListener("click", async () => {
       const text = `[${config.title}] ${result.title} (점수 ${result.scoreLabel})`;
@@ -209,12 +379,7 @@ function mountQuiz(config) {
         } catch (e) { /* 아래 방식으로 폴백 */ }
       }
       // 3) 마지막 방법: 결과와 링크를 복사해요. 카카오톡 대화창에 붙여넣으면 보내기 끝!
-      try {
-        await navigator.clipboard.writeText(`${text}\n${url}`);
-        document.getElementById("copyMsg").textContent = "결과와 링크를 복사했어요. 카카오톡 대화창에 붙여넣어 보내세요!";
-      } catch {
-        document.getElementById("copyMsg").textContent = `링크: ${url} — 이걸 복사해서 카카오톡에 보내세요!`;
-      }
+      await copyWithFallback(`${text}\n${url}`, "결과와 링크를 복사했어요. 카카오톡 대화창에 붙여넣어 보내세요!");
     });
     document.getElementById("copyBtn").addEventListener("click", async () => {
       const lines = [
@@ -228,12 +393,7 @@ function mountQuiz(config) {
         "",
         ...(result.actions || []).map((a, i) => `${i + 1}. ${a.replace(/<[^>]+>/g, "")}`),
       ].filter(Boolean).join("\n");
-      try {
-        await navigator.clipboard.writeText(lines);
-        document.getElementById("copyMsg").textContent = "복사됐어요! 메모장이나 카카오톡에 붙여넣어 보세요.";
-      } catch {
-        document.getElementById("copyMsg").textContent = "복사가 막혔어요. 화면을 캡처해서 저장해 보세요.";
-      }
+      await copyWithFallback(lines, "복사했어요! 메모장이나 카카오톡에 붙여넣어 보세요.");
     });
   }
 
