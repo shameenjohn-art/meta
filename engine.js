@@ -242,9 +242,13 @@ function mountQuiz(config) {
       
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
       <div class="card">
-        ${q.module ? `<span class="tag">${QE.esc(q.module)}</span>` : ""}
-        <div class="q-char">${faceSvgBird(faceForModule(q.module))}</div>
-        <div class="q-text">${q.text}</div>
+        <div class="q-head">
+          <div class="q-char">${faceSvgBird(faceForModule(q.module))}</div>
+          <div class="q-head-text">
+            ${q.module ? `<span class="tag">${QE.esc(q.module)}</span>` : ""}
+            <div class="q-text">${q.text}</div>
+          </div>
+        </div>
         ${q.sub ? `<p class="q-sub">${q.sub}</p>` : ""}
         <div id="qBody"></div>
         <div class="nav-row">

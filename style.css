@@ -62,8 +62,13 @@ textarea.free:focus { outline: none; border-color: #3182f6; box-shadow: 0 0 0 3p
 .linkbtn:disabled { opacity: .35; pointer-events: none; }
 
 .q-char { text-align: center; margin: 4px 0 2px; animation: charIn .35s ease; }
-.q-char svg { width: 92px; height: 92px; }
-.intro-char svg { width: 118px; height: 118px; }
+.q-char svg { width: 92px; height: auto; }
+.intro-char svg { width: 118px; height: auto; }
+.q-head { display: flex; align-items: center; gap: 14px; margin: 2px 0 6px; }
+.q-head .q-char { flex: none; margin: 0; text-align: left; }
+.q-head .q-char svg { width: 60px; height: auto; }
+.q-head-text { min-width: 0; }
+.q-head .q-text { margin: 4px 0 0; }
 @keyframes charIn { from { transform: scale(.85); opacity: .4; } to { transform: scale(1); opacity: 1; } }
 
 .analyze-box { text-align: center; padding: 90px 10px; }
