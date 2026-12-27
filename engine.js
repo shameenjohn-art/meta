@@ -196,6 +196,62 @@ function faceSvgBird(kind) {
   return `<svg viewBox="0 0 140 144" role="img" aria-label="표정 캐릭터">${tail}${feet}${body}${wings}${hat}${cheek}${inner}</svg>`;
 }
 
+/* 캐릭터 최종안: 공공앱 로고처럼 단순한 도형 마크 (새 + 갓 + 조끼 띠) */
+function faceSvgLogo(kind) {
+  const N = "#191F28";
+  const body =
+    `<circle cx="60" cy="68" r="40" fill="#fff" stroke="${N}" stroke-width="4"/>` +
+    `<path d="M38 88 Q60 101 82 88 L86 99 Q60 113 34 99 Z" fill="#E14B4B"/>` +
+    `<circle cx="60" cy="100" r="2.6" fill="#fff"/>` +
+    `<path d="M79 70 Q93 82 83 97" fill="none" stroke="${N}" stroke-width="4" stroke-linecap="round"/>` +
+    `<ellipse cx="50" cy="110" rx="7" ry="4" fill="#FF8A3C"/><ellipse cx="70" cy="110" rx="7" ry="4" fill="#FF8A3C"/>`;
+  const hat =
+    `<path d="M42 36 A19 19 0 0 1 78 36 Z" fill="${N}"/>` +
+    `<rect x="48" y="29" width="24" height="5" rx="2.5" fill="#E14B4B"/>` +
+    `<ellipse cx="60" cy="37" rx="30" ry="6" fill="${N}"/>`;
+  const arc = (x) => `<path d="M${x - 6} 64 Q${x} 56 ${x + 6} 64" fill="none" stroke="${N}" stroke-width="3.5" stroke-linecap="round"/>`;
+  const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${N}"/>`;
+  const beak = `<path d="M52 72 L68 72 L60 82 Z" fill="#FF8A3C"/>`;
+  const beakOpen = `<path d="M52 71 L68 71 L60 79 Z" fill="#FF8A3C"/><path d="M55 81 L65 81 L60 87 Z" fill="#FF8A3C"/>`;
+  const heart = (x, y) => `<path d="M${x} ${y + 5} C ${x - 8} ${y - 4}, ${x - 3} ${y - 11}, ${x} ${y - 5} C ${x + 3} ${y - 11}, ${x + 8} ${y - 4}, ${x} ${y + 5} Z" fill="#E14B4B"/>`;
+  let inner = "";
+  switch (kind) {
+    case "curious":
+      inner = dot(48, 62) + dot(72, 64) + `<path d="M42 54 Q48 50 55 53" fill="none" stroke="${N}" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="60" cy="79" rx="5" ry="4" fill="#FF8A3C"/>`;
+      break;
+    case "thinking":
+      inner = dot(51, 64) + dot(75, 64) + beak + `<circle cx="92" cy="40" r="5" fill="none" stroke="${N}" stroke-width="3"/><circle cx="101" cy="30" r="3.4" fill="none" stroke="${N}" stroke-width="2.6"/>`;
+      break;
+    case "confident":
+      inner = dot(48, 64) + dot(72, 64) + beak + `<circle cx="48" cy="64" r="9" fill="none" stroke="${N}" stroke-width="3.2"/><circle cx="72" cy="64" r="9" fill="none" stroke="${N}" stroke-width="3.2"/><path d="M57 63 L63 63" stroke="${N}" stroke-width="3.2"/>`;
+      break;
+    case "calm":
+      inner = `<path d="M42 64 Q48 68 54 64" fill="none" stroke="${N}" stroke-width="3.5" stroke-linecap="round"/><path d="M66 64 Q72 68 78 64" fill="none" stroke="${N}" stroke-width="3.5" stroke-linecap="round"/>` + beak;
+      break;
+    case "shield":
+      inner = dot(48, 66) + dot(72, 66) + `<path d="M42 56 L54 60" stroke="${N}" stroke-width="3.2" stroke-linecap="round"/><path d="M78 56 L66 60" stroke="${N}" stroke-width="3.2" stroke-linecap="round"/><path d="M52 76 L68 76 L60 83 Z" fill="#FF8A3C"/><path d="M88 92 l9 -3.5 v10 c0 6.5 -4 10.5 -9 13.5 c-5 -3 -9 -7 -9 -13.5 v-10 Z" fill="#3182F6"/>`;
+      break;
+    case "love":
+      inner = heart(48, 65) + heart(72, 65) + beakOpen;
+      break;
+    case "sleepy":
+      inner = `<path d="M42 64 L54 64" stroke="${N}" stroke-width="3.5" stroke-linecap="round"/><path d="M66 64 L78 64" stroke="${N}" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="60" cy="79" rx="4.4" ry="3.6" fill="#FF8A3C"/><text x="90" y="42" font-size="15" font-weight="800" fill="#3182F6">Z</text><text x="100" y="31" font-size="11" font-weight="800" fill="#3182F6">z</text>`;
+      break;
+    case "speech":
+      inner = dot(48, 64) + dot(72, 64) + beakOpen + `<rect x="86" y="14" width="30" height="19" rx="9" fill="#fff" stroke="${N}" stroke-width="3"/><circle cx="95" cy="23.5" r="2.2" fill="${N}"/><circle cx="101" cy="23.5" r="2.2" fill="${N}"/><circle cx="107" cy="23.5" r="2.2" fill="${N}"/>`;
+      break;
+    case "mirror":
+      inner = dot(48, 64) + dot(72, 64) + beak + `<circle cx="94" cy="38" r="11" fill="#E8F3FF" stroke="#3182F6" stroke-width="3"/><path d="M90 42 l3.5 -7" stroke="#3182F6" stroke-width="2.4" stroke-linecap="round"/>`;
+      break;
+    case "star":
+      inner = arc(48) + arc(72) + beakOpen + `<path d="M100 16 L103 23 L110 24 L104.5 28.5 L106 35.5 L100 32 L94 35.5 L95.5 28.5 L90 24 L97 23 Z" fill="#FFD23C"/>`;
+      break;
+    default:
+      inner = arc(48) + arc(72) + beakOpen;
+  }
+  return `<svg viewBox="0 0 120 120" role="img" aria-label="표정 캐릭터">${body}${hat}${inner}</svg>`;
+}
+
 function mountQuiz(config) {
   const root = document.getElementById("app");
   const dims = config.dimensions; // [{id,label}]
@@ -217,7 +273,7 @@ function mountQuiz(config) {
   function renderIntro() {
     root.innerHTML = `
       
-      <div class="q-char intro-char">${faceSvgBird("happy")}</div>
+      <div class="q-char intro-char">${faceSvgLogo("happy")}</div>
       <h1>${QE.esc(config.title)}</h1>
       <p class="lede">${config.introHtml}</p>
       <div class="card">
@@ -243,7 +299,7 @@ function mountQuiz(config) {
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
       <div class="card">
         <div class="q-head">
-          <div class="q-char">${faceSvgBird(faceForModule(q.module))}</div>
+          <div class="q-char">${faceSvgLogo(faceForModule(q.module))}</div>
           <div class="q-head-text">
             ${q.module ? `<span class="tag">${QE.esc(q.module)}</span>` : ""}
             <div class="q-text">${q.text}</div>
