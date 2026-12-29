@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#ffffff" />
+<title>코트체크 · 배드민턴 영상 교정 리포트 (첫 10명 4,900원)</title>
+<meta name="description" content="배드민턴 영상 15초를 보내면 24시간 안에 교정 포인트 3가지와 연습 드릴 2개를 이미지 리포트로 보내드려요. 첫 10명 4,900원." />
+<meta property="og:title" content="연습해도 안 고쳐지는 스매시, 이유가 있어요 | 코트체크" />
+<meta property="og:description" content="영상 15초로 교정 포인트 3가지와 연습 드릴 2개를 받아 보세요. 첫 10명 4,900원 · 리포트 받기 전 전액 환불." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%233182f6'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E🏸%3C/text%3E%3C/svg%3E" />
+<!--
+  코트체크 결제 퍼널 (마케팅 7퍼널 + 이상한마케팅 6단계 밸런스 적용)
+  1 방문자 온도 → 히어로(문제 + 결과 + 가격 + CTA)
+  2 사전 프레임 → #why (연습량이 아니라 영상 확인이라는 프레임)
+  3 가입자 추리기 → #why 셀프 체크
+  4 구매자 추리기 → #report 리포트 예시 + #checkout 오퍼
+  5 상향 구매 → (2차 과제: 리포트 후 1:1 피드백)
+  6 깊은 관계 → #trust 약속 3 + #faq
+  7 판매 환경 전환 → 원클릭 결제 CTA 3곳(히어로·가격카드·하단 고정) → 체크아웃
+  결제 후 → courtcheck/?paid=1#order 에서 영상 제출
+-->
+<style>
+  :root {
+    --blue: #3182f6;
+    --blue-dark: #1b64da;
+    --blue-soft: #e8f3ff;
+    --ink: #191f28;
+    --sub: #4e5968;
+    --mute: #8b95a1;
+    --line: #e5e8eb;
+    --soft: #f2f4f6;
+    --bg: #ffffff;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+    padding-bottom: 98px;
+    word-break: keep-all;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 0 22px; }
+  a { color: inherit; }
+
+  /* header */
+  header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0 6px; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 19px; color: var(--ink); text-decoration: none; letter-spacing: -.4px; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 11px; background: var(--blue); display: grid; place-items: center; font-size: 18px; }
+  .brand-sub { font-size: 13px; font-weight: 600; color: var(--mute); }
+
+  /* paid banner */
+  .paid-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 0; padding: 14px 16px; border-radius: 18px; background: var(--blue-soft); border: 1px solid #cfe2ff; color: var(--blue-dark); font-size: 14.5px; font-weight: 800; line-height: 1.45; }
+  .paid-banner a { flex: 0 0 auto; padding: 8px 12px; border-radius: 12px; background: var(--blue); color: #fff; font-size: 13.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+
+  /* hero */
+  .hero { padding: 26px 0 10px; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 18px; padding: 8px 13px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-dark); font-size: 14px; font-weight: 800; }
+  .pill s { color: var(--mute); font-weight: 600; }
+  h1 { margin: 0; font-size: clamp(29px, 8vw, 40px); line-height: 1.3; letter-spacing: -1.4px; font-weight: 800; }
+  h1 em { font-style: normal; color: var(--blue); }
+  .lead { margin: 16px 0 24px; color: var(--sub); font-size: 16.5px; line-height: 1.64; letter-spacing: -.2px; }
+  .cta { display: flex; align-items: center; justify-content: center; width: 100%; height: 56px; border: 0; border-radius: 16px; background: var(--blue); color: #fff; font-family: inherit; font-size: 17px; font-weight: 800; text-decoration: none; cursor: pointer; transition: transform .06s ease, background .15s ease; }
+  .cta:hover { background: var(--blue-dark); }
+  .cta:active { transform: scale(.985); }
+  .hero-note { margin: 12px 0 0; text-align: center; color: var(--mute); font-size: 13.5px; }
+  .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .chips li { padding: 7px 9px; border-radius: 999px; background: var(--soft); color: var(--sub); font-size: 12.5px; font-weight: 700; }
+
+  /* sections */
+  section { padding: 42px 0 6px; }
+  .eyebrow { margin: 0 0 8px; color: var(--blue); font-size: 14px; font-weight: 800; letter-spacing: -.1px; }
+  h2 { margin: 0 0 20px; font-size: 26px; line-height: 1.34; letter-spacing: -.9px; font-weight: 800; }
+  .small { margin: 16px 0 0; color: var(--mute); font-size: 14px; line-height: 1.62; }
+  .small b { color: var(--sub); }
+
+  /* self check */
+  .checks { display: grid; gap: 9px; margin: 0 0 12px; }
+  .check { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 15px 16px; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--ink); font-family: inherit; font-size: 15.5px; font-weight: 600; line-height: 1.5; text-align: left; letter-spacing: -.2px; cursor: pointer; transition: border-color .12s ease, background .12s ease; }
+  .check:hover { border-color: #cfd5dc; }
+  .check .box { flex: 0 0 auto; width: 22px; height: 22px; margin-top: 1px; border-radius: 8px; border: 1.5px solid #cfd5dc; display: grid; place-items: center; color: transparent; font-size: 13px; font-weight: 800; transition: background .12s ease, border-color .12s ease; }
+  .check.on { border-color: var(--blue); background: #f5f9ff; }
+  .check.on .box { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .check-result { margin: 0 0 14px; padding: 13px 15px; border-radius: 14px; background: var(--soft); color: var(--sub); font-size: 14px; font-weight: 700; line-height: 1.5; text-align: center; }
+  .frame { padding: 20px; border-radius: var(--radius); background: var(--blue-soft); }
+  .frame b { display: block; margin-bottom: 6px; color: var(--blue-dark); font-size: 17px; letter-spacing: -.3px; }
+  .frame p { margin: 0; color: #2f4a72; font-size: 15px; line-height: 1.62; }
+
+  /* report preview */
+  .preview { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: #fff; box-shadow: 0 14px 36px rgba(25, 31, 40, .08); }
+  .preview-head { padding: 20px 72px 18px 20px; background: linear-gradient(135deg, #3182f6, #1b64da); color: #fff; }
+  .preview-head .sample { position: absolute; top: 18px; right: 18px; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, .22); font-size: 12.5px; font-weight: 800; }
+  .preview-head .tag { margin: 0; font-size: 12.5px; font-weight: 700; opacity: .88; letter-spacing: .1px; }
+  .preview-head h3 { margin: 4px 0 0; font-size: 21px; letter-spacing: -.5px; font-weight: 800; }
+  .preview-head .meta { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; opacity: .92; }
+  .preview-body { padding: 18px 18px 4px; }
+  .preview-sec + .preview-sec { margin-top: 16px; }
+  .preview-sec h4 { margin: 0 0 10px; color: var(--blue-dark); font-size: 15px; font-weight: 800; letter-spacing: -.2px; }
+  .pv-item { padding: 14px 15px; border-radius: 16px; background: var(--soft); }
+  .pv-item + .pv-item { margin-top: 8px; }
+  .pv-item b { display: block; font-size: 15.5px; letter-spacing: -.3px; }
+  .pv-item p { margin: 4px 0 0; color: var(--sub); font-size: 13.5px; line-height: 1.52; }
+  .pv-item p strong { margin-right: 4px; font-size: 12.5px; font-weight: 800; }
+  .pv-item .seen strong { color: var(--mute); }
+  .pv-item .fix strong { color: var(--blue-dark); }
+  .pv-item .fix { color: var(--ink); }
+  .preview-foot { margin: 0; padding: 12px 18px 16px; color: var(--mute); font-size: 12.5px; line-height: 1.5; }
+  .includes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .include { padding: 14px 6px; border-radius: 16px; background: var(--soft); text-align: center; }
+  .include span { display: block; color: var(--mute); font-size: 12.5px; font-weight: 700; }
+  .include b { display: block; margin-top: 2px; color: var(--blue-dark); font-size: 15.5px; font-weight: 800; letter-spacing: -.3px; }
+
+  /* steps */
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { display: flex; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .steps li:first-child { padding-top: 0; }
+  .steps li:last-child { border-bottom: 0; }
+  .steps .step-num { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 10px; background: var(--blue-soft); color: var(--blue-dark); font-weight: 800; font-size: 14px; display: grid; place-items: center; margin-top: 1px; }
+  .steps b { display: block; font-size: 17px; letter-spacing: -.3px; }
+  .steps p { margin: 2px 0 0; color: var(--sub); font-size: 15px; line-height: 1.58; }
+
+  /* offer */
+  .offer { border: 1px solid var(--line); border-radius: 26px; padding: 22px 20px 20px; background: #fff; box-shadow: 0 14px 36px rgba(25, 31, 40, .08); }
+  .offer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .offer-name { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.3px; }
+  .offer-sub { margin: 3px 0 0; color: var(--mute); font-size: 13.5px; font-weight: 600; }
+  .badge { flex: 0 0 auto; padding: 6px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-dark); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+  .price { display: flex; align-items: baseline; gap: 8px; margin: 16px 0 0; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .price-now { font-size: 42px; line-height: 1; font-weight: 800; letter-spacing: -1.6px; }
+  .price-now small { margin-left: 2px; font-size: 20px; font-weight: 800; letter-spacing: -.5px; }
+  .price-was { color: var(--mute); font-size: 16px; font-weight: 600; }
+  .offer-list { list-style: none; margin: 14px 0 20px; padding: 0; display: grid; gap: 9px; }
+  .offer-list li { display: flex; gap: 9px; color: var(--sub); font-size: 15px; line-height: 1.5; font-weight: 600; }
+  .offer-list li::before { content: "✓"; flex: 0 0 auto; color: var(--blue); font-weight: 800; }
+  .pay-note { margin: 12px 0 0; text-align: center; color: var(--mute); font-size: 13px; line-height: 1.55; }
+
+  /* promises */
+  .promises { display: grid; gap: 10px; }
+  .promise { display: flex; gap: 14px; align-items: flex-start; padding: 17px 18px; border-radius: var(--radius); background: var(--soft); }
+  .promise .ico { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 13px; background: #fff; display: grid; place-items: center; font-size: 19px; }
+  .promise b { display: block; font-size: 16.5px; letter-spacing: -.3px; }
+  .promise p { margin: 2px 0 0; color: var(--sub); font-size: 14.5px; line-height: 1.55; }
+
+  /* faq */
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  details:last-of-type { border-bottom: 0; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; font-size: 16.5px; font-weight: 800; letter-spacing: -.3px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--mute); font-size: 22px; font-weight: 400; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 10px 0 2px; color: var(--sub); font-size: 15px; line-height: 1.62; }
+
+  /* order form */
+  form { display: block; }
+  label { display: block; margin-top: 16px; font-size: 14.5px; font-weight: 800; letter-spacing: -.2px; }
+  label:first-of-type { margin-top: 0; }
+  label small { color: var(--mute); font-weight: 600; margin-left: 4px; }
+  input, select, textarea { display: block; width: 100%; margin-top: 8px; border: 1px solid transparent; border-radius: 14px; background: var(--soft); color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 500; outline: none; }
+  input, select { height: 54px; padding: 0 16px; }
+  select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238b95a1' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 44px; }
+  textarea { height: auto; padding: 14px 16px; line-height: 1.55; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: #a6adb7; font-weight: 500; }
+  input:focus, select:focus, textarea:focus { border-color: var(--blue); background-color: #fff; box-shadow: 0 0 0 3px rgba(49, 130, 246, .12); }
+  form .cta { margin-top: 22px; }
+  .prep-note { margin: 0 0 18px; padding: 14px 16px; border-radius: 16px; background: #fff7e6; border: 1px solid #ffe2b3; color: #8a5a00; font-size: 14.5px; font-weight: 700; line-height: 1.55; }
+  .section-lead { margin: -8px 0 20px; color: var(--sub); font-size: 15.5px; line-height: 1.62; }
+  .section-lead a { color: var(--blue-dark); font-weight: 800; }
+  #orderResult { margin-top: 18px; padding: 16px; border-radius: 18px; background: #f0f7ff; border: 1px solid #cfe2ff; }
+  .ok { margin: 0 0 6px; color: var(--blue-dark); font-size: 15px; font-weight: 800; }
+  .ok-sub { margin: 0 0 12px; color: var(--sub); font-size: 14px; line-height: 1.55; }
+  #orderText { width: 100%; margin: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 12px; color: var(--sub); font-family: inherit; font-size: 14px; line-height: 1.55; resize: none; }
+  .btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn-soft { display: flex; align-items: center; justify-content: center; flex: 1 1 140px; height: 48px; border: 1px solid #cfe2ff; border-radius: 14px; background: #fff; color: var(--blue-dark); font-family: inherit; font-size: 15px; font-weight: 800; text-decoration: none; cursor: pointer; }
+  .btn-soft:hover { background: #f5f9ff; }
+  .btn-soft:active { transform: scale(.99); }
+  .tip { margin-top: 18px; padding: 18px 20px; border-radius: var(--radius); background: var(--soft); }
+  .tip b { display: block; margin-bottom: 5px; font-size: 15.5px; }
+  .tip p { margin: 0; color: var(--sub); font-size: 14.5px; line-height: 1.62; }
+
+  footer { padding: 34px 0 14px; color: var(--mute); font-size: 13.5px; }
+  footer p { margin: 0 0 6px; }
+  footer .tiny { color: #adb5bd; font-size: 12.5px; line-height: 1.6; }
+  footer a { text-decoration: underline; }
+
+  /* toast + bottom bar */
+  #toast { position: fixed; left: 50%; bottom: 98px; transform: translateX(-50%) translateY(8px); z-index: 60; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 18px; background: rgba(25, 31, 40, .92); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.45; text-align: center; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .bottombar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 11px 22px calc(11px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .93); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+  .bottombar a { display: flex; align-items: center; justify-content: center; max-width: 556px; height: 54px; margin: 0 auto; border-radius: 16px; background: var(--blue); color: #fff; font-size: 17px; font-weight: 800; text-decoration: none; }
+  .bottombar a:active { background: var(--blue-dark); }
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+  <header>
+    <a class="brand" href="#top"><span class="brand-mark">🏸</span><span>코트체크</span></a>
+    <span class="brand-sub">배드민턴 영상 교정</span>
+  </header>
+
+  <div class="paid-banner" id="paidBanner" hidden>
+    <span>결제 완료! 이제 영상만 보내 주시면 돼요.</span>
+    <a href="#order">영상 제출하기</a>
+  </div>
+
+  <section class="hero" aria-label="소개">
+    <p class="pill">첫 10명 런칭가 4,900원 <s>정가 9,900원</s></p>
+    <h1>연습해도 안 고쳐지는<br /><em>스매시</em>, 이유가 있어요</h1>
+    <p class="lead">영상 15초만 보내 주세요. 24시간 안에 교정 포인트 3가지와 연습 드릴 2개를 정리한 이미지 리포트를 보내드려요. 스매시·클리어·풋워크·백핸드·서브 중 하나만 골라 주시면 돼요.</p>
+    <a class="cta" data-checkout href="#checkout">4,900원으로 내 스윙 교정받기</a>
+    <p class="hero-note">리포트를 받기 전에는 언제든 전액 환불 · 카드/간편결제</p>
+    <ul class="chips" aria-label="핵심 요약">
+      <li>⏱ 24시간 내</li>
+      <li>🎬 영상 1개</li>
+      <li>💙 전액 환불</li>
+    </ul>
+  </section>
+
+  <section id="why" aria-label="이런 적 있으신가요">
+    <p class="eyebrow">이런 적 있으신가요?</p>
+    <h2>연습은 하는데,<br />왜 잘 안 되는지 모르겠다면</h2>
+    <div class="checks" id="selfCheck">
+      <button type="button" class="check" aria-pressed="false"><span class="box" aria-hidden="true">✓</span><span>연습할 땐 되는데, 경기만 나가면 스매시가 네트에 걸려요</span></button>
+      <button type="button" class="check" aria-pressed="false"><span class="box" aria-hidden="true">✓</span><span>영상으로 보면 내 스윙이 생각했던 모습이 아니에요</span></button>
+      <button type="button" class="check" aria-pressed="false"><span class="box" aria-hidden="true">✓</span><span>유튜브 강좌는 많이 봤는데 내 문제는 뭔지 모르겠어요</span></button>
+      <button type="button" class="check" aria-pressed="false"><span class="box" aria-hidden="true">✓</span><span>레슨은 비싸고, 시간 맞추는 것도 부담스러워요</span></button>
+    </div>
+    <p class="check-result" id="checkResult" aria-live="polite">해당하는 항목을 눌러 보세요. 하나도 없어도 괜찮아요.</p>
+    <div class="frame">
+      <b>문제는 연습량이 아니에요</b>
+      <p>느낌과 실제 동작은 다르기 때문이에요. 그래서 프로 선수도 자기 경기 영상을 돌려 보고 폼을 고쳐요. 내 동작을 영상으로 직접 확인하는 것, 그게 가장 빠른 교정의 시작이에요.</p>
+    </div>
+  </section>
+
+  <section id="report" aria-label="리포트 미리보기">
+    <p class="eyebrow">리포트 미리보기</p>
+    <h2>이런 리포트를 받아요</h2>
+    <div class="preview">
+      <div class="preview-head">
+        <span class="sample">예시</span>
+        <p class="tag">코트체크 교정 리포트</p>
+        <h3>스매시 · 영상 1개 기준</h3>
+        <p class="meta">영상에서 찾은 문제와 바로 해볼 연습을 한 장에 담았어요.</p>
+      </div>
+      <div class="preview-body">
+        <div class="preview-sec">
+          <h4>교정 포인트 3</h4>
+          <div class="pv-item">
+            <b>1. 백스윙이 작아요</b>
+            <p class="seen"><strong>본 것</strong>라켓 헤드가 등 뒤로 충분히 넘어가지 않아요.</p>
+            <p class="fix"><strong>해보기</strong>어깨를 조금 더 돌려 라켓 헤드가 등 뒤로 떨어지게 준비해 보세요.</p>
+          </div>
+          <div class="pv-item">
+            <b>2. 몸통보다 팔이 먼저 나와요</b>
+            <p class="seen"><strong>본 것</strong>임팩트 때 팔에만 힘이 들어가 공이 밀려요.</p>
+            <p class="fix"><strong>해보기</strong>몸통 회전을 먼저 시작하고, 손목 스냅은 임팩트 순간에 마무리해요.</p>
+          </div>
+          <div class="pv-item">
+            <b>3. 임팩트 후 중심이 뒤로 밀려요</b>
+            <p class="seen"><strong>본 것</strong>스윙을 마친 뒤 체중이 뒷발에 남아요.</p>
+            <p class="fix"><strong>해보기</strong>임팩트 후 오른발이 앞으로 자연스럽게 따라오게 빈 스윙부터 연습해요.</p>
+          </div>
+        </div>
+        <div class="preview-sec">
+          <h4>연습 드릴 2</h4>
+          <div class="pv-item">
+            <b>1. 그림자 스윙 10회 × 3세트</b>
+            <p>팔꿈치가 어깨 높이로 올라오는지 영상으로 확인해요.</p>
+          </div>
+          <div class="pv-item">
+            <b>2. 반코트 벽 스매시 20회</b>
+            <p>손목 스냅으로만 공을 내리꽂는 감각을 익혀요.</p>
+          </div>
+        </div>
+      </div>
+      <p class="preview-foot">예시 리포트예요. 실제 리포트는 보내주신 영상에서 확인된 내용만 담아요.</p>
+    </div>
+    <div class="includes">
+      <div class="include"><span>교정 포인트</span><b>3가지</b></div>
+      <div class="include"><span>연습 드릴</span><b>2가지</b></div>
+      <div class="include"><span>이미지 리포트</span><b>JPG 1장</b></div>
+    </div>
+    <p class="small">스매시 · 클리어 · 풋워크 · 백핸드 · 서브 중 <b>한 가지</b>를 골라 주세요. 초보부터 동호인까지 좋아요.</p>
+  </section>
+
+  <section id="how" aria-label="진행 순서">
+    <p class="eyebrow">진행 순서</p>
+    <h2>결제 30초, 영상 제출 1분,<br />리포트는 24시간 안에</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-num">1</span>
+        <div><b>4,900원 결제</b><p>카드나 간편결제로 바로 결제해요. 결제 화면은 30초면 끝나요.</p></div>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <div><b>영상 제출</b><p>결제 후 이동하는 화면에 영상 링크와 고민을 적어 주세요. 영상은 직접 보내도 돼요.</p></div>
+      </li>
+      <li>
+        <span class="step-num">3</span>
+        <div><b>영상 분석</b><p>AI가 영상 프레임을 먼저 살펴보고, 운영자가 한 번 더 확인해요. (24시간 내)</p></div>
+      </li>
+      <li>
+        <span class="step-num">4</span>
+        <div><b>리포트 받기</b><p>교정 포인트 3가지와 연습 드릴 2개를 담은 이미지 리포트를 받아요.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="checkout" aria-label="결제 안내">
+    <p class="eyebrow">결제</p>
+    <h2>지금은 첫 10명,<br />4,900원에 받아보세요</h2>
+    <div class="offer">
+      <div class="offer-top">
+        <div>
+          <p class="offer-name">배드민턴 영상 교정 리포트</p>
+          <p class="offer-sub">1부 · 영상 1개 · 24시간 내 · 이미지(JPG)</p>
+        </div>
+        <span class="badge">첫 10명</span>
+      </div>
+      <div class="price">
+        <span class="price-now">4,900<small>원</small></span>
+        <s class="price-was">9,900원</s>
+      </div>
+      <ul class="offer-list">
+        <li>영상에서 찾은 교정 포인트 3가지</li>
+        <li>바로 따라 하는 연습 드릴 2가지</li>
+        <li>휴대폰에 저장하는 이미지 리포트(JPG)</li>
+        <li>리포트를 받기 전에는 언제든 전액 환불</li>
+      </ul>
+      <a class="cta" data-checkout href="#checkout">4,900원 결제하기</a>
+      <p class="pay-note">카드결제 · 기기에 따라 Apple Pay / Google Pay<br />결제 화면은 Pocketsflow에서 안전하게 처리돼요.</p>
+    </div>
+    <p class="small">아직 첫 고객을 받는 중이에요. 첫 10명이 채워지면 정가 9,900원으로 올라가요.</p>
+  </section>
+
+  <section id="trust" aria-label="안심하고 결제하세요">
+    <p class="eyebrow">안심하고 결제하세요</p>
+    <h2>걱정되는 것부터<br />먼저 말씀드릴게요</h2>
+    <div class="promises">
+      <div class="promise">
+        <span class="ico" aria-hidden="true">💸</span>
+        <div><b>리포트 받기 전 100% 환불</b><p>마음에 안 들면 리포트를 받기 전에는 언제든 전액 환불해 드려요.</p></div>
+      </div>
+      <div class="promise">
+        <span class="ico" aria-hidden="true">🔒</span>
+        <div><b>영상은 리포트 후 바로 삭제</b><p>영상은 리포트를 만드는 데만 쓰고, 리포트를 보낸 뒤에는 삭제해요.</p></div>
+      </div>
+      <div class="promise">
+        <span class="ico" aria-hidden="true">🙋</span>
+        <div><b>AI 분석 + 사람이 한 번 더</b><p>AI가 영상 프레임을 먼저 살펴보고, 운영자가 한 번 더 확인한 뒤 리포트를 완성해요.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-label="자주 묻는 질문">
+    <p class="eyebrow">자주 묻는 질문</p>
+    <h2>더 궁금한 점이 있다면</h2>
+    <details>
+      <summary>초보도 받을 수 있나요?</summary>
+      <p>네. 오히려 기본 동작부터 잡는 게 빨라요. 잘 치는 단계가 아니어도 괜찮으니 가장 고치고 싶은 동작 하나를 골라 주세요.</p>
+    </details>
+    <details>
+      <summary>어떤 동작을 봐 주나요?</summary>
+      <p>지금은 배드민턴만 봐요. 스매시·클리어·풋워크·백핸드·서브 중 한 가지를 골라 주시면, 보내주신 영상에서 확인된 문제만 골라 정리해 드려요.</p>
+    </details>
+    <details>
+      <summary>결제 수단은 무엇인가요?</summary>
+      <p>카드결제와 기기에서 지원되는 간편결제(Apple Pay / Google Pay)를 쓸 수 있어요. 해외 결제가 가능한 Visa·Mastercard 카드면 결제돼요. 결제는 Pocketsflow 보안 결제로 진행되고, 카드 명세서에는 POCKETSFLOW로 표시될 수 있어요.</p>
+    </details>
+    <details>
+      <summary>리포트는 언제 오나요?</summary>
+      <p>영상 정보를 보내 주신 뒤 24시간 안에 보내드려요. 영상 링크가 없으면 직접 보내 주셔도 돼요.</p>
+    </details>
+    <details>
+      <summary>환불은 어떻게 하나요?</summary>
+      <p>리포트를 받기 전에는 언제든 전액 환불해 드려요. 환불을 원하시면 주문서에 남긴 이메일로 요청해 주세요.</p>
+    </details>
+    <details>
+      <summary>영상은 어떻게 찍나요?</summary>
+      <p>옆이나 뒤에서 15~30초, 머리부터 발끝까지 나오게 찍어 주세요. 같은 동작을 2~3번 반복하면 더 정확하게 볼 수 있어요. 유튜브 ‘일부 공개’나 구글 드라이브·네이버 클라우드 링크로 보내 주세요.</p>
+    </details>
+  </section>
+
+  <section id="order" aria-label="영상 제출">
+    <p class="eyebrow">결제 후 할 일</p>
+    <h2>이제 영상만<br />보내 주시면 돼요</h2>
+    <p class="section-lead" id="orderLead">결제가 끝났다면 아래 주문서를 채워 주세요. 아직 결제 전이라면 <a data-checkout href="#checkout">결제 버튼</a>을 먼저 눌러 주세요.</p>
+    <p class="prep-note" id="prepNote" hidden>온라인 결제를 준비 중이에요. 아래 주문서를 남겨 주시면 결제 링크를 보내드릴게요.</p>
+    <form id="orderForm" novalidate>
+      <label for="nick">닉네임</label>
+      <input id="nick" name="nick" autocomplete="nickname" placeholder="예: 셔틀러버" />
+
+      <label for="email">이메일 <small>결제할 때 쓴 이메일 = 리포트 받을 곳</small></label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com" />
+
+      <label for="issue">가장 고치고 싶은 것</label>
+      <select id="issue" name="issue">
+        <option>스매시</option>
+        <option>클리어</option>
+        <option>풋워크</option>
+        <option>백핸드</option>
+        <option>서브</option>
+        <option>기타</option>
+      </select>
+
+      <label for="link">영상 링크 <small>영상은 직접 보내도 돼요</small></label>
+      <input id="link" name="link" inputmode="url" placeholder="유튜브 '일부 공개' 링크 붙여넣기" />
+
+      <label for="memo">한 줄 메모 <small>선택</small></label>
+      <textarea id="memo" name="memo" rows="2" placeholder="예: 스매시 칠 때 팔에만 힘이 들어가요"></textarea>
+
+      <button type="submit" class="cta">주문서 만들기</button>
+    </form>
+
+    <div id="orderResult" hidden>
+      <p class="ok">주문서가 준비됐어요.</p>
+      <p class="ok-sub" id="orderHow">복사한 주문서를 운영자에게 보내 주세요.</p>
+      <textarea id="orderText" readonly rows="8" aria-label="주문서 내용"></textarea>
+      <div class="btnrow">
+        <button type="button" id="copyOrder" class="btn-soft">주문서 복사</button>
+        <a id="sendKakao" class="btn-soft" target="_blank" rel="noopener" hidden></a>
+        <a id="sendEmail" class="btn-soft" hidden></a>
+      </div>
+    </div>
+
+    <div class="tip">
+      <b>영상 찍는 팁</b>
+      <p>옆이나 뒤에서 15~30초, 머리부터 발끝까지 나오게 찍어 주세요. 같은 동작을 2~3번 반복하면 더 정확하게 볼 수 있어요. 유튜브 ‘일부 공개’나 구글 드라이브·네이버 클라우드 링크로 보내 주세요.</p>
+    </div>
+    <p class="small">입력한 정보는 리포트 제작과 전달에만 사용해요.</p>
+  </section>
+
+  <footer>
+    <p>코트체크 · 배드민턴 영상 교정 리포트</p>
+    <p id="contactLine" hidden></p>
+    <p class="tiny">이 서비스는 의료·재활 진단이 아니에요. 통증이 있다면 병원이나 전문 코치에게 상담해 주세요.</p>
+  </footer>
+</div>
+
+<div class="bottombar"><a data-checkout href="#checkout" id="bottomCta">4,900원 결제하고 시작하기</a></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // ===== 설정: 여기만 바꾸면 돼요 =====
+  const CONFIG = {
+    // 1) 결제(체크아웃) 링크. 예: https://...pocketsflow.com/...
+    //    비어 있으면 "결제 준비 중" 안내와 함께 주문서로 이동해요.
+    CHECKOUT_URL: "",
+    // 2) 결제 완료 후 돌아올 주소 (Pocketsflow 상품의 전달 URL에도 같은 주소를 넣어 주세요)
+    PAID_RETURN_URL: "https://shameenjohn-art.github.io/meta/courtcheck/?paid=1#order",
+    // 3) 주문서 받을 곳 (모두 비워 두면 "주문서 복사"만 동작해요)
+    KAKAO_URL: "",   // 카카오톡 오픈채팅 링크 (예: https://open.kakao.com/o/...)
+    KAKAO_ID: "",    // 오픈채팅 없이 카카오톡 ID로 받을 때
+    EMAIL: ""        // 예: name@example.com
+  };
+  const AMOUNT_TEXT = "4,900원";
+
+  const $ = function (id) { return document.getElementById(id); };
+  const params = new URLSearchParams(window.location.search);
+  const isPaid = params.get("paid") === "1";
+  let toastTimer = null;
+
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
+  }
+
+  async function copyText(text, okMsg) {
+    let ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (e) { ok = false; }
+    if (!ok) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
+    }
+    toast(ok ? (okMsg || "복사했어요") : "복사가 안 됐어요. 길게 눌러서 직접 복사해 주세요.");
+  }
+
+  // 1) 셀프 체크
+  (function initSelfCheck() {
+    const buttons = Array.from(document.querySelectorAll("#selfCheck .check"));
+    const result = $("checkResult");
+    if (!buttons.length) return;
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const pressed = btn.getAttribute("aria-pressed") === "true";
+        btn.setAttribute("aria-pressed", String(!pressed));
+        btn.classList.toggle("on", !pressed);
+        const count = buttons.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; }).length;
+        if (count === 0) result.textContent = "해당하는 항목을 눌러 보세요. 하나도 없어도 괜찮아요.";
+        else if (count <= 2) result.textContent = count + "가지가 걸리네요. 영상으로 한 번 확인해 볼 만해요.";
+        else result.textContent = count + "가지나 걸리네요. 느낌만으로 버티기보다 영상으로 확인하는 게 빨라요.";
+      });
+    });
+  })();
+
+  // 2) 운영자 연락처 / 보내기 버튼
+  function initContact() {
+    const orderHow = $("orderHow");
+    const contactLine = $("contactLine");
+    const sendKakao = $("sendKakao");
+    const sendEmail = $("sendEmail");
+
+    if (CONFIG.EMAIL) {
+      contactLine.hidden = false;
+      contactLine.textContent = "환불·문의: ";
+      const a = document.createElement("a");
+      a.href = "mailto:" + CONFIG.EMAIL;
+      a.textContent = CONFIG.EMAIL;
+      contactLine.appendChild(a);
+      sendEmail.hidden = false;
+      sendEmail.textContent = "이메일로 보내기";
+    }
+    if (CONFIG.KAKAO_URL) {
+      sendKakao.hidden = false;
+      sendKakao.href = CONFIG.KAKAO_URL;
+      sendKakao.textContent = "카카오톡으로 보내기";
+      sendKakao.addEventListener("click", function () {
+        copyText($("orderText").value, "주문서를 복사했어요. 채팅방에 붙여넣어 주세요");
+      });
+      if (!CONFIG.EMAIL) {
+        contactLine.hidden = false;
+        contactLine.textContent = "문의: ";
+        const a = document.createElement("a");
+        a.href = CONFIG.KAKAO_URL;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = "카카오톡 오픈채팅";
+        contactLine.appendChild(a);
+      }
+    }
+
+    if (CONFIG.KAKAO_URL && CONFIG.EMAIL) orderHow.textContent = "아래 버튼으로 주문서를 보내 주시면 돼요.";
+    else if (CONFIG.KAKAO_URL) orderHow.textContent = "‘카카오톡으로 보내기’를 누르고 채팅방에 붙여넣어 주세요.";
+    else if (CONFIG.EMAIL) orderHow.textContent = "‘이메일로 보내기’를 눌러 주문서를 보내 주세요.";
+    else if (CONFIG.KAKAO_ID) orderHow.textContent = "카카오톡 ID @" + CONFIG.KAKAO_ID + "로 복사한 주문서를 보내 주세요.";
+    else orderHow.textContent = "복사한 주문서를 결제 확인 메일 답장이나 영상을 보내주신 곳(댓글·DM)에 붙여넣어 보내 주세요.";
+  }
+
+  // 3) 결제 CTA & 결제 완료 모드
+  function initCheckout() {
+    const ctas = Array.from(document.querySelectorAll("[data-checkout]"));
+    if (isPaid) {
+      $("paidBanner").hidden = false;
+      $("orderLead").textContent = "결제가 끝났어요. 아래 주문서에 영상 정보를 적어 주세요.";
+      ctas.forEach(function (el) {
+        el.removeAttribute("data-checkout");
+        el.setAttribute("href", "#order");
+        el.textContent = "영상 제출하러 가기";
+      });
+      window.setTimeout(function () {
+        if (!window.location.hash || window.location.hash === "#order") {
+          $("order").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 200);
+      return;
+    }
+    if (CONFIG.CHECKOUT_URL) {
+      ctas.forEach(function (el) { el.setAttribute("href", CONFIG.CHECKOUT_URL); });
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    const el = e.target && e.target.closest ? e.target.closest("[data-checkout]") : null;
+    if (!el || CONFIG.CHECKOUT_URL || isPaid) return;
+    e.preventDefault();
+    $("prepNote").hidden = false;
+    $("order").scrollIntoView({ behavior: "smooth", block: "start" });
+    toast("온라인 결제를 준비 중이에요. 주문서를 먼저 남겨 주세요");
+  });
+
+  // 4) 주문서
+  function buildOrderText(v) {
+    return [
+      "[코트체크 주문서]",
+      "닉네임: " + v.nick,
+      "이메일: " + v.email,
+      "고치고 싶은 것: " + v.issue,
+      "영상 링크: " + (v.link || "영상은 직접 보낼게요"),
+      "메모: " + (v.memo || "-"),
+      "결제 금액: " + AMOUNT_TEXT + " (첫 10명 런칭가)"
+    ].join("\n");
+  }
+
+  $("orderForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const v = {
+      nick: $("nick").value.trim(),
+      email: $("email").value.trim(),
+      issue: $("issue").value,
+      link: $("link").value.trim(),
+      memo: $("memo").value.trim()
+    };
+    if (!v.nick) { alert("닉네임을 적어 주세요."); $("nick").focus(); return; }
+    if (!v.email) { alert("이메일을 적어 주세요. 결제할 때 쓴 이메일이면 더 좋아요."); $("email").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) { alert("이메일 주소를 다시 확인해 주세요."); $("email").focus(); return; }
+    if (v.link && !/^https?:\/\//i.test(v.link)) { alert("영상 링크는 https:// 로 시작하게 적어 주세요. 영상은 직접 보내도 돼요."); $("link").focus(); return; }
+
+    const text = buildOrderText(v);
+    const box = $("orderResult");
+    box.hidden = false;
+    $("orderText").value = text;
+    if (CONFIG.EMAIL) {
+      $("sendEmail").href = "mailto:" + CONFIG.EMAIL
+        + "?subject=" + encodeURIComponent("[코트체크 주문] " + v.nick + " · " + v.issue)
+        + "&body=" + encodeURIComponent(text);
+    }
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+    copyText(text, "주문서를 복사했어요. 운영자에게 보내 주세요");
+  });
+
+  $("copyOrder").addEventListener("click", function () {
+    copyText($("orderText").value, "주문서를 복사했어요");
+  });
+
+  initContact();
+  initCheckout();
+</script>
+</body>
+</html>
